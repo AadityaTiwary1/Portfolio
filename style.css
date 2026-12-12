@@ -60,18 +60,12 @@ html:has(dialog[open]){overflow:hidden}
 [data-lenis-prevent]{overscroll-behavior:contain}
 
 /* Cover */
-#home{position:relative;isolation:isolate;overflow:clip}
-#home:before,#home:after{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none}
-#home:before{background:radial-gradient(ellipse 43% 65% at 73% 46%,#22357488,#0f1a3c55 57%,transparent 88%)}
-#home:after{background-image:radial-gradient(#9eaff347 .75px,transparent 1px);background-size:21px 21px;mask-image:radial-gradient(ellipse 42% 60% at 75% 42%,black,transparent)}
-.hero{display:grid;grid-template-columns:48% 52%;align-items:center;grid-template-rows:1fr auto;min-height:calc(100svh - var(--header))}
-.intro{position:relative;z-index:1;padding-block:clamp(48px,7svh,100px)}
+#home{position:relative}
+
 .status{color:#c4c9d5;text-transform:none;font:500 clamp(13px,1vw,16px) Space,Arial,sans-serif;letter-spacing:0;gap:11px}
 .status i{width:8px;height:8px;border-radius:50%;background:#75e2b1;box-shadow:0 0 0 4px #69ffb113,0 0 18px #66ffaf55}
 h1,h2,h3{font-weight:550;line-height:1.02}
-h1{font-size:clamp(90px,min(11.6vw,17.6svh),187px);line-height:.91;letter-spacing:-.076em;margin:.19em 0 .24em -.047em}
-h1 span{display:block;width:max-content;padding-right:.1em}
-.intro p{text-wrap:balance;letter-spacing:-.018em;max-width:40ch;font-size:clamp(17px,1.48vw,24px);line-height:1.5}
+
 .intro strong{font-weight:500;color:var(--ink)}
 .actions{gap:clamp(20px,2.5vw,45px);margin-top:clamp(26px,4svh,48px)}
 .primary{background:var(--blue);color:#070e21;gap:25px;padding:15px 25px;font-weight:650;border:none}
@@ -81,7 +75,7 @@ h1 span{display:block;width:max-content;padding-right:.1em}
 figure{position:relative;width:min(108%,79svh);justify-self:center;aspect-ratio:1;align-self:center}
 .stage,.poster,canvas{position:absolute;width:100%;height:100%;inset:0}
 .stage{touch-action:pan-y pinch-zoom}
-canvas{opacity:0}
+figure canvas{opacity:0}
 .live canvas{opacity:1;cursor:grab}
 .live canvas:active{cursor:grabbing}
 .live .poster{visibility:hidden}
@@ -246,9 +240,9 @@ input{width:calc(100% - 52px);min-height:44px}
 #next{margin-top:10px;color:var(--blue)}
 #next .icon{rotate:45deg}
 @media(min-width:901px) and (max-height:720px){
- .intro{padding-block:36px}
+
  figure{width:min(106%,75svh)}
- .intro p{font-size:18px}
+
 }
 @media(max-width:1100px){
  .wrap{width:90%}
@@ -266,8 +260,7 @@ input{width:calc(100% - 52px);min-height:44px}
  #menu span{width:23px;height:1.5px;background:currentColor}
  html:not(.enhanced) .bar{height:auto;padding-block:12px;flex-wrap:wrap}
  html:not(.enhanced) nav{order:3;width:100%;overflow:auto;justify-content:space-between}
- .intro{padding-block:54px}
- h1{font-size:11.5vw}
+
  .actions{font-size:15px;gap:20px}
  .primary{padding:14px 18px;gap:15px}
  figure{width:110%}
@@ -292,18 +285,16 @@ input{width:calc(100% - 52px);min-height:44px}
  .bar{font-size:14px}
  .mark{font-size:30px}
  .resume{padding:8px 15px;gap:10px}
- .hero{display:flex;flex-direction:column;justify-content:space-between}
- .intro{padding:clamp(36px,5svh,60px) 0 0;width:100%}
+
  .status{font-size:13px}
- .intro p{text-wrap:pretty}
- h1{font-size:min(20vw,107px);line-height:.95}
- .intro p{font-size:clamp(16px,4.25vw,19px);max-width:38ch}
+
+
  .actions{margin-top:23px}
  .primary{gap:14px}
  figure{width:min(96%,37svh,425px);margin:5px 0 12px}
  figcaption{right:-3%;bottom:0}
- #home:before,#home:after{background-position:50% 70%;top:40%;mask-image:radial-gradient(ellipse 66% 53% at 50% 47%,black,transparent)}
- #home:before{background:radial-gradient(ellipse 64% 57% at 50% 46%,#24419388,transparent)}
+
+
  .baseline{height:64px;width:100%}
  .social{gap:0}
  .social a{font-size:16px}
@@ -375,11 +366,7 @@ input{width:calc(100% - 52px);min-height:44px}
 @keyframes meter{from{transform:scaleX(.25)}}
 @keyframes stop{50%{background:#fff;box-shadow:0 0 2cqw #f6cf67}}
 @media(min-width:701px) and (max-aspect-ratio:4/5){
-  .hero{display:flex;flex-direction:column;justify-content:space-between}
-  .intro{padding:4.5svh 0 0;text-align:center}
-  h1{font-size:12.9vw;letter-spacing:-.078em;line-height:.97;margin:.18em 0 .2em}
-  h1 span{display:inline;padding:0}
-  .intro p{margin:auto;font-size:clamp(18px,2.5vw,25px)}
+
   .actions,.status{justify-content:center}
   .actions{margin-top:24px}
   figure{width:min(48svh,80%);margin:auto}
@@ -389,4 +376,88 @@ input{width:calc(100% - 52px);min-height:44px}
  .honors li:before{top:40px}
  #contact h2{font-size:min(20vw,100px)}
  #contact .links{display:grid;grid-template-columns:auto auto;gap:0 24px}
+}
+/* Orbital opening. The horizon and the stars move in separate depth planes. */
+:root{--blue:#9cbcff;--header:clamp(72px,9svh,96px)}
+header{background:transparent;backdrop-filter:none;transition:background-color .32s}
+header.travelling{background:#040714dc;backdrop-filter:blur(16px)}
+.bar{border-color:transparent}
+nav a{color:#d7deed}
+.resume{background:#14234254;border-color:#b4ccff65}
+kbd{background:#111c3355;color:#c3d0e9}
+#cosmos{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:#060912}
+.sky,.limb,#dust{position:absolute;pointer-events:none}
+.sky{inset:-4%;background:center/100% 100% no-repeat url(assets/sky.webp)}
+.limb{top:76svh;left:50%;translate:-50% -50.96%;width:max(105vw,146svh);aspect-ratio:2560/1040;background:center/100% 100% no-repeat url(assets/limb.webp);transform-origin:50% 51%}
+.limb::after{content:"";position:absolute;inset:92% 0 -200%;background:linear-gradient(transparent,#040812 4%)}
+#dust{inset:0;width:100%;height:100%;cursor:auto;opacity:1}
+main{overflow-x:clip}
+.hero{position:sticky;top:var(--header);height:calc(100svh - var(--header));min-height:490px;display:flex;align-items:center;justify-content:flex-start;flex-direction:column}
+.intro{display:flex;flex-direction:column;align-items:center;width:100%;text-align:center;padding:0;margin:auto 0;position:relative;bottom:9.6%;pointer-events:auto}
+.status{font-size:clamp(13px,1vw,16px);color:#d4ddec;text-shadow:0 1px 8px #050a22}
+h1{font-size:clamp(64px,min(11.9vw,17svh),189px);line-height:1.09;letter-spacing:-.077em;margin:.12em 0 .15em;white-space:nowrap;font-weight:550}
+h1 span{width:max-content;display:inline-block;margin:0;padding:0 .08em .13em 0;margin-right:-.08em;margin-bottom:-.13em;line-height:1.1;vertical-align:top}
+h1 span:last-child{margin-left:.03em}
+h1 b{color:var(--blue)}
+h1 span{background:linear-gradient(#fff 32%,#d4e5ff 66%,#90b5ff 100%);color:transparent;background-clip:text;-webkit-background-clip:text}
+h1 b{background:none}
+.intro p{letter-spacing:-.018em;max-width:43ch;color:#c6d1e7;text-wrap:balance;line-height:1.5;font-size:clamp(17px,1.39vw,23px);margin-inline:auto}
+.intro strong{color:white}
+.actions{margin-top:clamp(22px,3.6svh,44px);justify-content:center}
+.primary{background:#ebf3ff;color:#101b37;box-shadow:0 0 30px #5686ff26}
+.primary:hover{background:white}
+.baseline{width:100%;position:absolute;bottom:0;left:0;height:clamp(76px,10svh,94px);border:none;color:#bccbe3}
+time{color:#aabbd6}
+.scroll{left:50%}
+
+@media(max-aspect-ratio:1/1){
+ .sky{background-size:auto 100%}
+ .limb{width:122svh;top:74svh}
+ .intro{bottom:9%}
+}
+@media(max-width:700px){
+ .intro{bottom:9.2%}
+ h1{font-size:min(20vw,12.4svh);line-height:.95;white-space:normal;margin:.25em 0 .36em}
+ h1 span{display:block;line-height:.95;margin-right:auto;margin-left:auto!important}
+ .intro p{font-size:clamp(16px,4vw,18px);max-width:37ch}
+ .limb{top:77svh;min-width:140vw}
+ .baseline{height:68px}
+ .status{font-size:12px}
+ .actions{gap:22px}
+}
+@media(max-height:695px){
+  .intro{bottom:8%}
+  .limb{top:80svh}
+  .actions{margin-top:19px}
+  .baseline{height:60px}
+}
+@media(max-height:569px){
+  .hero{height:auto;min-height:470px}
+  .intro{margin-top:42px}
+  .limb{top:454px}
+}
+@media(max-width:360px){.actions{gap:14px}}
+@media(forced-colors:active){h1 span{color:CanvasText}}
+/* Reuse the sculpture as a final, interactive signature. */
+#contact{position:relative;isolation:isolate;background:#070b16;text-align:left}
+#contact:before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/sky.webp) 55% 55%/cover;opacity:.54}
+#contact .wrap{display:grid;grid-template-columns:58% 42%;align-items:center}
+#contact h2{font-size:min(11vw,170px)}
+#contact p{margin:0}
+#contact small,#contact .links,.mail{justify-content:start}
+#contact small i{display:block}
+#contact figure{justify-self:center;width:min(100%,64svh)}
+#contact figcaption{right:0;bottom:0}
+#contact .links{display:flex}
+@media(max-width:750px){
+ #contact .wrap{display:flex;flex-direction:column;text-align:center}
+ #contact h2{font-size:min(20vw,96px)}
+ #contact .links,.mail,#contact small{justify-content:center}
+ #contact small i{display:none}
+ #contact .links{display:grid;grid-template-columns:auto auto}
+ #contact figure{width:min(84%,340px);margin:35px auto 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #cosmos{position:absolute;height:100svh}
+ .hero{position:relative;top:0}
 }

@@ -8,3 +8,5 @@ peak.webp    https://images.unsplash.com/photo-1464822759023-fed622ff2c3b
 sea.webp     https://images.unsplash.com/photo-1473116763249-2faaef81ccda
 dunes.webp   https://images.unsplash.com/photo-1509316785289-025f5b846b35
 farm.webp    https://images.unsplash.com/photo-1500382017468-9049fed747ef
+
+sky.webp and limb.webp are original procedural renders of a star field and a spherical terrain model, created for this portfolio.
